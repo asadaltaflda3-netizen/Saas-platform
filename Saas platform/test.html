@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Multi-Tenant SaaS Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .error-container {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="error-container text-white min-h-screen flex items-center justify-center">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-2xl mx-auto">
+                <!-- Error Icon -->
+                <div class="mb-8">
+                    <div class="bg-white/20 w-24 h-24 rounded-full flex items-center justify-center mx-auto">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 3.161-3.5l.543-5.417c.083-.622.356-1.229.799-1.695l1.492-1.492c.476-.476.799-1.229.799-1.695 0-1.527-.823-3.162-2.329-3.162z"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Error Title -->
+                <h1 class="text-4xl font-bold mb-4">Application Error Detected</h1>
+                
+                <!-- Error Description -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-8">
+                    <h2 class="text-2xl font-semibold mb-4">Issues Found:</h2>
+                    <div class="text-left space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-red-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold text-sm">✗</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Missing Dependencies</h3>
+                                <p class="text-red-100">Required npm packages are not installed</p>
+                                <code class="block bg-black/30 text-red-200 p-2 rounded mt-2 text-sm">
+                                    npm install
+                                </code>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-red-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold text-sm">✗</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">Import Errors</h3>
+                                <p class="text-red-100">TypeScript modules cannot be resolved</p>
+                                <code class="block bg-black/30 text-red-200 p-2 rounded mt-2 text-sm">
+                                    Missing: react-router-dom, react-redux, lucide-react, @tanstack/react-query
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-yellow-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold text-sm">!</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg">PowerShell Execution Policy</h3>
+                                <p class="text-yellow-100">Script execution is disabled in PowerShell</p>
+                                <code class="block bg-black/30 text-yellow-200 p-2 rounded mt-2 text-sm">
+                                    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Solution Steps -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 mb-8">
+                    <h2 class="text-2xl font-semibold mb-4">Solution Steps:</h2>
+                    <div class="text-left space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">1</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Fix PowerShell Execution Policy</h3>
+                                <p class="text-green-100">Run as Administrator in PowerShell:</p>
+                                <code class="block bg-black/30 text-green-200 p-2 rounded mt-2 text-sm">
+                                    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+                                </code>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">2</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Install Dependencies</h3>
+                                <p class="text-green-100">Install all required packages:</p>
+                                <code class="block bg-black/30 text-green-200 p-2 rounded mt-2 text-sm">
+                                    npm install
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">3</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Start Development Server</h3>
+                                <p class="text-green-100">Run the application:</p>
+                                <code class="block bg-black/30 text-green-200 p-2 rounded mt-2 text-sm">
+                                    npm run dev
+                                </code>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="text-white font-bold">4</span>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold">Access Application</h3>
+                                <p class="text-green-100">Open in browser:</p>
+                                <code class="block bg-black/30 text-green-200 p-2 rounded mt-2 text-sm">
+                                    http://localhost:5173
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alternative Solution -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8">
+                    <h2 class="text-2xl font-semibold mb-4">Alternative: Use Demo</h2>
+                    <p class="text-white mb-4">
+                        If dependency installation fails, you can view the working demo:
+                    </p>
+                    <a 
+                        href="demo.html" 
+                        class="inline-flex items-center bg-white text-red-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                        Open Demo Application
+                    </a>
+                </div>
+
+                <!-- Project Status -->
+                <div class="mt-8 text-center">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
+                        <h3 class="text-lg font-semibold mb-2">Project Status</h3>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div class="text-left">
+                                <span class="text-green-400">✅ Complete:</span>
+                                <p class="text-green-100">Backend API, Database Schema, Authentication</p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-yellow-400">⚠️ Issues:</span>
+                                <p class="text-yellow-100">Dependencies, PowerShell Policy</p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-blue-400">📁 Files:</span>
+                                <p class="text-blue-100">All components created</p>
+                            </div>
+                            <div class="text-left">
+                                <span class="text-purple-400">🎯 Ready:</span>
+                                <p class="text-purple-100">After dependency fix</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-redirect to demo after 10 seconds
+        setTimeout(() => {
+            window.location.href = 'demo.html';
+        }, 10000);
+
+        // Countdown timer
+        let seconds = 10;
+        const countdown = setInterval(() => {
+            seconds--;
+            if (seconds <= 0) {
+                clearInterval(countdown);
+            }
+            const countdownElement = document.getElementById('countdown');
+            if (countdownElement) {
+                countdownElement.textContent = seconds;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Tenant SaaS Platform - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: #e5e7eb;
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-cube text-3xl"></i>
+                    <h1 class="text-2xl font-bold">Multi-Tenant SaaS Platform</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#features" class="hover:text-gray-200 transition">Features</a>
+                    <a href="#architecture" class="hover:text-gray-200 transition">Architecture</a>
+                    <a href="#demo" class="hover:text-gray-200 transition">Demo</a>
+                </nav>
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-6 animate-fade-in">
+                Professional Multi-Tenant SaaS Platform
+            </h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+                A comprehensive React + TypeScript platform with workspace management, versioning, and role-based access control
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                    <i class="fas fa-play mr-2"></i> Live Demo
+                </button>
+                <button class="glass-effect text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:bg-opacity-20 transition">
+                    <i class="fab fa-github mr-2"></i> View Code
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-16 text-gray-900">
+                Core Features
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Authentication -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-blue-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-blue-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">JWT Authentication</h4>
+                    <p class="text-gray-600 mb-4">
+                        Secure token-based authentication with user management, password reset, and session handling
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Secure login/logout</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Password encryption</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Session management</li>
+                    </ul>
+                </div>
+
+                <!-- Multi-Tenancy -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-green-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-building text-green-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Multi-Tenancy</h4>
+                    <p class="text-gray-600 mb-4">
+                        Complete workspace isolation with role-based access control and member management
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Workspace isolation</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Role-based permissions</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Member invitations</li>
+                    </ul>
+                </div>
+
+                <!-- Versioning -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-purple-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-code-branch text-purple-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Advanced Versioning</h4>
+                    <p class="text-gray-600 mb-4">
+                        Immutable state engine with diff tracking, snapshots, and visual timeline
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Version history</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Diff comparison</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Snapshot restore</li>
+                    </ul>
+                </div>
+
+                <!-- State Management -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-red-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-database text-red-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">State Management</h4>
+                    <p class="text-gray-600 mb-4">
+                        Redux Toolkit with workspace-level isolation and optimistic updates
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Redux Toolkit</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>React Query</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Workspace isolation</li>
+                    </ul>
+                </div>
+
+                <!-- Undo/Redo -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-undo text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Undo/Redo Engine</h4>
+                    <p class="text-gray-600 mb-4">
+                        Command pattern implementation with memory optimization and state stack
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Command pattern</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>State snapshots</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Memory optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Professional UI -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg">
+                    <div class="bg-indigo-100 w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-indigo-600 text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Professional UI</h4>
+                    <p class="text-gray-600 mb-4">
+                        Modern Tailwind CSS design with responsive layout and animations
+                    </p>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Tailwind CSS</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Responsive design</li>
+                        <li><i class="fas fa-check text-green-500 mr-2"></i>Dark mode support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-16 text-gray-900">
+                System Architecture
+            </h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h4 class="text-2xl font-bold mb-6 text-gray-900">Tech Stack</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-blue-500 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold">
+                                TS
+                            </div>
+                            <div>
+                                <h5 class="font-semibold">TypeScript</h5>
+                                <p class="text-sm text-gray-600">Type-safe development</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-cyan-500 text-white w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold">React 19</h5>
+                                <p class="text-sm text-gray-600">Modern frontend framework</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-purple-500 text-white w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold">PostgreSQL</h5>
+                                <p class="text-sm text-gray-600">Relational database</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-green-500 text-white w-12 h-12 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h5 class="font-semibold">Express.js</h5>
+                                <p class="text-sm text-gray-600">RESTful API backend</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-bold mb-6 text-gray-900">Data Flow</h4>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <div class="space-y-4">
+                            <div class="timeline-item">
+                                <h5 class="font-semibold text-gray-900">User Authentication</h5>
+                                <p class="text-sm text-gray-600">JWT tokens with secure storage</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5 class="font-semibold text-gray-900">Workspace Management</h5>
+                                <p class="text-sm text-gray-600">Multi-tenant data isolation</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5 class="font-semibold text-gray-900">Application Layer</h5>
+                                <p class="text-sm text-gray-600">Apps with configuration management</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h5 class="font-semibold text-gray-900">Version Control</h5>
+                                <p class="text-sm text-gray-600">Immutable versioning with diff tracking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-20">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-16 text-gray-900">
+                Interactive Demo
+            </h3>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+                    <!-- Demo Navigation -->
+                    <div class="bg-gray-900 text-white p-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-blue-500 w-8 h-8 rounded flex items-center justify-center">
+                                    <i class="fas fa-cube text-sm"></i>
+                                </div>
+                                <span class="font-semibold">SaaS Platform</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <button class="text-gray-300 hover:text-white">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="text-gray-300 hover:text-white">
+                                    <i class="fas fa-user-circle"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demo Content -->
+                    <div class="p-8">
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Dashboard Preview -->
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-gray-900">Dashboard</h4>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="grid grid-cols-2 gap-4 mb-6">
+                                        <div class="bg-white p-4 rounded-lg shadow">
+                                            <div class="text-2xl font-bold text-blue-600">3</div>
+                                            <div class="text-sm text-gray-600">Workspaces</div>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg shadow">
+                                            <div class="text-2xl font-bold text-green-600">12</div>
+                                            <div class="text-sm text-gray-600">Applications</div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="bg-white p-4 rounded-lg shadow hover:shadow-md transition-shadow cursor-pointer">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="bg-blue-100 w-10 h-10 rounded-lg flex items-center justify-center">
+                                                        <i class="fas fa-building text-blue-600"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-semibold">Marketing Team</div>
+                                                        <div class="text-sm text-gray-600">5 members</div>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-chevron-right text-gray-400"></i>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-lg shadow hover:shadow-md transition-shadow cursor-pointer">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="bg-green-100 w-10 h-10 rounded-lg flex items-center justify-center">
+                                                        <i class="fas fa-code text-green-600"></i>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-semibold">Development</div>
+                                                        <div class="text-sm text-gray-600">8 members</div>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-chevron-right text-gray-400"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Version Control Preview -->
+                            <div>
+                                <h4 class="text-xl font-bold mb-4 text-gray-900">Version Control</h4>
+                                <div class="bg-gray-50 rounded-lg p-6">
+                                    <div class="bg-white rounded-lg p-4 mb-4">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <h5 class="font-semibold">App Configuration</h5>
+                                            <button class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                                                <i class="fas fa-plus mr-1"></i> New Version
+                                            </button>
+                                        </div>
+                                        <div class="bg-gray-900 text-green-400 p-3 rounded font-mono text-sm">
+                                            {<br>
+                                            &nbsp;&nbsp;"name": "MyApp",<br>
+                                            &nbsp;&nbsp;"version": "2.1.0",<br>
+                                            &nbsp;&nbsp;"features": [<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;"authentication",<br>
+                                            &nbsp;&nbsp;&nbsp;&nbsp;"real-time-sync"<br>
+                                            &nbsp;&nbsp;]<br>
+                                            }
+                                        </div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="bg-white p-3 rounded-lg shadow flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="bg-green-100 w-8 h-8 rounded-full flex items-center justify-center">
+                                                    <i class="fas fa-check text-green-600 text-sm"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-sm">v2.1.0</div>
+                                                    <div class="text-xs text-gray-600">2 hours ago</div>
+                                                </div>
+                                            </div>
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-code-branch mr-1"></i> Compare
+                                            </button>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-lg shadow flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <div class="bg-gray-100 w-8 h-8 rounded-full flex items-center justify-center">
+                                                    <i class="fas fa-code-branch text-gray-600 text-sm"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="font-medium text-sm">v2.0.0</div>
+                                                    <div class="text-xs text-gray-600">1 day ago</div>
+                                                </div>
+                                            </div>
+                                            <button class="text-blue-600 hover:text-blue-800 text-sm">
+                                                <i class="fas fa-eye mr-1"></i> View
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h5 class="font-bold mb-4">Platform</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition">Architecture</a></li>
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Technology</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">React</a></li>
+                        <li><a href="#" class="hover:text-white transition">TypeScript</a></li>
+                        <li><a href="#" class="hover:text-white transition">Node.js</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Resources</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">API Docs</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-4">Company</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Multi-Tenant SaaS Platform. Built with React, TypeScript, and modern web technologies.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

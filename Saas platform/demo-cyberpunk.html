@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Multi-Tenant SaaS Platform - Ultimate Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cyberpunk-bg {
+            background: linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 50%, #2D2D2D 100%);
+            background-size: 400% 400%;
+            animation: cyberpunk-gradient-shift 15s ease infinite;
+        }
+        
+        @keyframes cyberpunk-gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .cyberpunk-card {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(0, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(255, 0, 255, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyberpunk-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.1), transparent);
+            animation: cyberpunk-shimmer 3s infinite;
+        }
+        
+        @keyframes cyberpunk-shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .cyberpunk-card:hover {
+            transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 35px 70px -15px rgba(255, 0, 255, 0.2);
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.15), rgba(0, 255, 255, 0.05));
+        }
+        
+        .cyberpunk-button {
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.1), rgba(0, 255, 255, 0.05));
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            color: #00FFFF;
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255, 0, 255, 0.1);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .cyberpunk-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            animation: button-shimmer 2s infinite;
+        }
+        
+        @keyframes button-shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .cyberpunk-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 0, 255, 0.2);
+            background: linear-gradient(135deg, rgba(255, 0, 255, 0.15), rgba(0, 255, 255, 0.05));
+        }
+        
+        .cyberpunk-text {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00FFFF, #FF00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.6);
+            font-family: 'Courier New', monospace;
+            animation: cyberpunk-flicker 2s infinite alternate;
+        }
+        
+        @keyframes cyberpunk-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .neural-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .matrix-rain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .matrix-char {
+            position: absolute;
+            color: #00FF00;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            opacity: 0.8;
+            animation: matrix-fall linear infinite;
+        }
+        
+        @keyframes matrix-fall {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        
+        .cyberpunk-stats {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00FFFF, #FF00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.6);
+            font-family: 'Courier New', monospace;
+        }
+        
+        .cyberpunk-header {
+            font-size: 4rem;
+            font-weight: 300;
+            color: #00FFFF;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.2em;
+            font-family: 'Courier New', monospace;
+            text-shadow: 0 0 20px rgba(0, 255, 255, 0.8);
+        }
+        
+        .cyberpunk-subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: rgba(0, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 4rem;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00FFFF, transparent);
+            animation: scan 3s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+        
+        .glitch-effect {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        .cyberpunk-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: grid-move 10s linear infinite;
+        }
+        
+        @keyframes grid-move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+    </style>
+</head>
+<body class="cyberpunk-bg min-h-screen text-white">
+    <!-- Matrix Rain Background -->
+    <div class="matrix-rain" id="matrix-rain"></div>
+    
+    <!-- Cyberpunk Grid -->
+    <div class="cyberpunk-grid"></div>
+    
+    <!-- Neural Network -->
+    <div class="neural-network" id="neural-network"></div>
+    
+    <!-- Scan Lines -->
+    <div class="scan-line"></div>
+    <div class="scan-line" style={{ animationDelay: '1s' }}></div>
+    <div class="scan-line" style={{ animationDelay: '2s' }}></div>
+
+    <!-- Navigation -->
+    <nav class="bg-black/20 backdrop-blur-md sticky top-0 z-50 border-0">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 via-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-cube text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-cyan-400 glitch-effect">CYBERPUNK SAAS</span>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#features" class="text-cyan-400/80 hover:text-cyan-400 px-4 py-2 font-medium transition">Features</a>
+                        <a href="#showcase" class="text-cyan-400/80 hover:text-cyan-400 px-4 py-2 font-medium transition">Showcase</a>
+                        <a href="#cyberpunk" class="text-cyan-400/80 hover:text-cyan-400 px-4 py-2 font-medium transition">Cyberpunk</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="cyberpunk-button">
+                        <i class="fas fa-play mr-2"></i> INITIATE
+                    </button>
+                    <button class="cyberpunk-button">
+                        <i class="fas fa-code mr-2"></i> ACCESS
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="cyberpunk-header animate-fade-in">
+                    CYBERPUNK MULTI-TENANT PLATFORM
+                </h1>
+                <p class="cyberpunk-subtitle animate-slide-up">
+                    Enterprise-Grade SaaS with Cyberpunk UI Components and Advanced Animations
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="cyberpunk-button text-xl px-8 py-4">
+                        <i class="fas fa-rocket mr-3"></i> INITIALIZE
+                    </button>
+                    <button class="cyberpunk-button text-xl px-8 py-4">
+                        <i class="fas fa-play-circle mr-3"></i> SIMULATE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cyberpunk Features Section -->
+    <section class="py-20 bg-black/10 backdrop-blur-md">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-cyan-400 mb-4">Cyberpunk UI Components</h2>
+                <p class="text-xl text-cyan-400/80 max-w-3xl mx-auto">
+                    Advanced components with cyberpunk aesthetics and neural network animations
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cyberpunk Cards -->
+                <div class="cyberpunk-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-microchip text-4xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-4">Cyberpunk Cards</h3>
+                    <p class="text-cyan-400/80 mb-6">Neural network cards with glitch effects</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Glitch animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Neural connections</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Matrix rain</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Scan lines</span>
+                        </div>
+                    </div>
+                    <button class="cyberpunk-button w-full">
+                        <i class="fas fa-eye mr-2"></i> ACTIVATE
+                    </button>
+                </div>
+
+                <!-- Cyberpunk Buttons -->
+                <div class="cyberpunk-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-terminal text-4xl text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-4">Cyberpunk Buttons</h3>
+                    <p class="text-cyan-400/80 mb-6">Terminal-style buttons with effects</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Glitch effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Scan animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Matrix style</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Terminal font</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-4 mt-6">
+                        <button class="cyberpunk-button">
+                            <i class="fas fa-terminal mr-2"></i> EXECUTE
+                        </button>
+                        <button class="cyberpunk-button">
+                            <i class="fas fa-code mr-2"></i> COMPILE
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Neural Network -->
+                <div class="cyberpunk-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-network-wired text-4xl text-green-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-4">Neural Network</h3>
+                    <p class="text-cyan-400/80 mb-6">Interactive neural network visualization</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Node connections</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Data packets</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Mouse interaction</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-3"></i>
+                            <span class="text-cyan-400">Real-time updates</span>
+                        </div>
+                    </div>
+                    <button class="cyberpunk-button w-full">
+                        <i class="fas fa-eye mr-2"></i> VISUALIZE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Showcase -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Cyberpunk Showcase</h2>
+                <p class="text-xl text-gray-600">Experience cyberpunk components with neural network effects</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Cyberpunk Dashboard -->
+                <div class="cyberpunk-card p-8">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-6">Cyberpunk Dashboard</h3>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="cyberpunk-stats">99.9%</div>
+                            <div class="text-sm text-gray-600">UPTIME</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="cyberpunk-stats">2.4M</div>
+                            <div class="text-sm text-gray-600">PACKETS</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="cyberpunk-stats">256K</div>
+                            <div class="text-sm text-gray-600">NODES</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="cyberpunk-stats">42</div>
+                            <div class="text-sm text-gray-600">NETWORKS</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="cyberpunk-card p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-server text-cyan-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-cyan-400">MAINFRAME</div>
+                                        <div class="text-xs bg-cyan-100 text-cyan-800 px-2 py-1 rounded-full">ONLINE</div>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-cyan-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500">STATUS: ACTIVE</div>
+                        </div>
+                        
+                        <div class="cyberpunk-card p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-database text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-cyan-400">NEURAL NET</div>
+                                        <div class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded-full">SYNCED</div>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-cyan-400">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500">STATUS: CONNECTED</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-6">
+                        <button class="cyberpunk-button">
+                            <i class="fas fa-terminal mr-2"></i> TERMINAL
+                        </button>
+                        <button class="cyberpunk-button">
+                            <i class="fas fa-network-wired mr-2"></i> NETWORK
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Component Gallery -->
+                <div class="cyberpunk-card p-8">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-6">Component Gallery</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Cyberpunk Text</h4>
+                            <div class="cyberpunk-text text-4xl mb-4">CYBERPUNK</div>
+                            <div class="cyberpunk-text text-2xl mb-4">ULTIMATE</div>
+                            <div class="cyberpunk-text text-lg mb-4">SAAS PLATFORM</div>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Cyberpunk Cards</h4>
+                            <div class="cyberpunk-card p-6 mb-4">
+                                <p class="text-cyan-400">This is a cyberpunk card with neural network effects and glitch animations.</p>
+                            </div>
+                            <div class="cyberpunk-card p-6 mb-4">
+                                <p class="text-cyan-400">Hover over me to see the matrix rain effect!</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Cyberpunk Buttons</h4>
+                            <button class="cyberpunk-button mb-4">
+                                <i class="fas fa-terminal mr-2"></i> EXECUTE
+                            </button>
+                            <button class="cyberpunk-button mb-4">
+                                <i class="fas fa-code mr-2"></i> COMPILE
+                            </button>
+                            <button class="cyberpunk-button mb-4">
+                                <i class="fas fa-rocket mr-2"></i> LAUNCH
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cyberpunk-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">ACCESS CYBERPUNK FEATURES</h2>
+            <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                Transform your SaaS platform with cyberpunk UI components and neural network animations
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-cyan-400 px-8 py-4 rounded-xl font-semibold hover:bg-gray-50 transition transform hover:scale-105">
+                    <i class="fas fa-rocket mr-3"></i> INITIALIZE SYSTEM
+                </button>
+                <button class="cyberpunk-button px-8 py-4">
+                    <i class="fas fa-microchip mr-3"></i> UPGRADE TO CYBERPUNK
+                </button>
+                <button class="bg-gray-800 text-cyan-400 px-8 py-4 rounded-xl font-semibold border border-gray-700 hover:bg-gray-700 transition">
+                    <i class="fas fa-book mr-3"></i> ACCESS DOCUMENTATION
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-cyan-400 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-cyan-400">Cyberpunk Features</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition">Neural Networks</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">Matrix Rain</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">Glitch Effects</a></li>
+                        <li><a href="#" class="hover:text-cyan-400 transition">Cyberpunk UI</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-300">Components</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-gray-300 transition">Cyberpunk Cards</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Neural Buttons</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Matrix Effects</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Scan Lines</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-300">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-gray-300 transition">Component Docs</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">API Reference</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Design System</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Best Practices</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 text-gray-300">System</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-gray-300 transition">About Cyberpunk</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-gray-300 transition">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+            <p class="text-gray-400">
+                &copy; 2024 Multi-Tenant SaaS Platform - Cyberpunk Edition
+            </p>
+            <p class="text-sm text-gray-500 mt-2">
+                Built with 💻 using cyberpunk UI components and neural network animations
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize matrix rain
+        document.addEventListener('DOMContentLoaded', function() {
+            const matrixRain = document.getElementById('matrix-rain');
+            if (matrixRain) {
+                const columns = Math.floor(window.innerWidth / 20);
+                const drops = [];
+                
+                for (let i = 0; i < columns; i++) {
+                    drops[i] = Math.random() * -100;
+                }
+                
+                const drawMatrix = () => {
+                    matrixRain.innerHTML = '';
+                    
+                    for (let i = 0; i < columns; i++) {
+                        const char = String.fromCharCode(0x30A0 + Math.random() * 96);
+                        const drop = drops[i];
+                        
+                        if (drop > 0 && drop < 100) {
+                            const div = document.createElement('div');
+                            div.className = 'matrix-char';
+                            div.textContent = char;
+                            div.style.left = i * 20 + 'px';
+                            div.style.top = drop + 'px';
+                            div.style.animationDelay = Math.random() * 5 + 's';
+                            matrixRain.appendChild(div);
+                        }
+                        
+                        if (drops[i] >= 100 && Math.random() > 0.975) {
+                            drops[i] = 0;
+                        } else {
+                            drops[i]++;
+                        }
+                    }
+                };
+                
+                setInterval(drawMatrix, 50);
+            }
+            
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add glitch effects
+            document.querySelectorAll('.glitch-effect').forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.animation = 'glitch 0.3s infinite';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.animation = 'glitch 2s infinite alternate';
+                });
+            });
+
+            // Add hover effects to cards
+            document.querySelectorAll('.cyberpunk-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) rotateX(2deg) rotateY(2deg)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+                });
+            });
+
+            // Add interactive effects to buttons
+            document.querySelectorAll('.cyberpunk-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.className = 'absolute bg-cyan-400/30 rounded-full animate-ping';
+                    ripple.style.width = '20px';
+                    ripple.style.height = '20px';
+                    ripple.style.left = e.offsetX + 'px';
+                    ripple.style.top = e.offsetY + 'px';
+                    ripple.style.transform = 'translate(-50%, -50%)';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

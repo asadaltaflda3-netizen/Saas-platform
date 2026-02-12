@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Multi-Tenant SaaS Platform - Premium Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .premium-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .premium-card:hover {
+            transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 35px 70px -15px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 0 0 40px rgba(147, 51, 234, 0.6), 0 0 60px rgba(147, 51, 234, 0.4);
+            animation: neon-flicker 2s infinite alternate;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .premium-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: button-shimmer 2s infinite;
+        }
+        
+        @keyframes button-shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .premium-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+        
+        .shape-1 {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .shape-3 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(102, 126, 234, 0.6); }
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 24px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 16px;
+            width: 2px;
+            height: calc(100% + 16px);
+            background: linear-gradient(180deg, #667eea, #764ba2);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Floating shapes background -->
+    <div class="floating-shapes shape-1"></div>
+    <div class="floating-shapes shape-2"></div>
+    <div class="floating-shapes shape-3"></div>
+
+    <!-- Navigation -->
+    <nav class="glass-panel sticky top-0 z-50 border-0">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-cube text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold text-white">SaaS Platform</span>
+                    </div>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="#features" class="text-white/80 hover:text-white px-4 py-2 font-medium transition">Features</a>
+                        <a href="#showcase" class="text-white/80 hover:text-white px-4 py-2 font-medium transition">Showcase</a>
+                        <a href="#premium" class="text-white/80 hover:text-white px-4 py-2 font-medium transition">Premium</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="premium-button">
+                        <i class="fas fa-play mr-2"></i> Live Demo
+                    </button>
+                    <button class="premium-button">
+                        <i class="fab fa-github mr-2"></i> View Code
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white animate-pulse">
+                    Ultimate Multi-Tenant Platform
+                </h1>
+                <p class="text-2xl md:text-3xl mb-8 text-white/90 opacity-90">
+                    Enterprise-grade SaaS with premium UI components and advanced animations
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="premium-button text-xl px-8 py-4">
+                        <i class="fas fa-rocket mr-3"></i> Get Started
+                    </button>
+                    <button class="glass-panel text-white px-8 py-4 border-0 hover:bg-white/20">
+                        <i class="fas fa-play-circle mr-3"></i> Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Features Section -->
+    <section id="premium" class="py-20 bg-white/10 backdrop-blur-md">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Premium UI Components</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Professional components with advanced animations and effects
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Motion Card -->
+                <div class="premium-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Motion Cards</h3>
+                    <p class="text-gray-600 mb-6">3D transforms with spring physics</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Hover animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">3D transforms</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Spring physics</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Glow effects</span>
+                        </div>
+                    </div>
+                    <button class="premium-button w-full">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+
+                <!-- Glass Panels -->
+                <div class="premium-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Glass Panels</h3>
+                    <p class="text-gray-600 mb-6">Frosted glass with backdrop blur</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Backdrop blur</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Shimmer effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Mouse tracking</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Animated borders</span>
+                        </div>
+                    </div>
+                    <button class="premium-button w-full">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+
+                <!-- Neon Text -->
+                <div class="premium-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Neon Text</h3>
+                    <p class="text-gray-600 mb-6">Glowing text with animations</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Multiple colors</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Glow effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Flicker animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Particle effects</span>
+                        </div>
+                    </div>
+                    <button class="premium-button w-full">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+
+                <!-- Premium Buttons -->
+                <div class="premium-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Premium Buttons</h3>
+                    <p class="text-gray-600 mb-6">Luxury buttons with effects</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Ripple effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Shimmer animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Glow effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Multiple variants</span>
+                        </div>
+                    </div>
+                    <button class="premium-button w-full">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+
+                <!-- Animated Backgrounds -->
+                <div class="premium-card p-8 text-center">
+                    <div class="feature-icon mx-auto mb-6">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Animated Backgrounds</h3>
+                    <p class="text-gray-600 mb-6">Dynamic canvas animations</p>
+                    <div class="space-y-3 text-left">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Particle systems</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Wave animations</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Matrix effects</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                            <span class="text-gray-700">Aurora borealis</span>
+                        </div>
+                    </div>
+                    <button class="premium-button w-full">
+                        <i class="fas fa-eye mr-2"></i> View Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Showcase -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Interactive Showcase</h2>
+                <p class="text-xl text-gray-600">Experience premium components in action</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Premium Dashboard -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Premium Dashboard</h3>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="stats-number pulse-glow">99.9%</div>
+                            <div class="text-sm text-gray-600">Uptime</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stats-number pulse-glow">1.2M</div>
+                            <div class="text-sm text-gray-600">API Requests</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stats-number pulse-glow">45K</div>
+                            <div class="text-sm text-gray-600">Active Users</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="stats-number pulse-glow">234</div>
+                            <div class="text-sm text-gray-600">Workspaces</div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="premium-card p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-building text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Marketing Team</div>
+                                        <div class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">5 members</div>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500">Updated 2 hours ago</div>
+                        </div>
+                        
+                        <div class="premium-card p-4 hover-lift">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-code text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Development</div>
+                                        <div class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">8 members</div>
+                                    </div>
+                                </div>
+                                <button class="text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-gray-500">Updated 5 hours ago</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-6">
+                        <button class="premium-button">
+                            <i class="fas fa-plus mr-2"></i> Create Workspace
+                        </button>
+                        <button class="premium-button">
+                            <i class="fas fa-cog mr-2"></i> Settings
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Component Showcase -->
+                <div class="glass-panel p-8">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Component Gallery</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Neon Text Effects</h4>
+                            <div class="neon-text text-4xl mb-4">PREMIUM</div>
+                            <div class="neon-text text-2xl mb-4">ULTIMATE</div>
+                            <div class="neon-text text-lg mb-4">SAAS PLATFORM</div>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Glass Panels</h4>
+                            <div class="glass-panel p-6 mb-4">
+                                <p class="text-gray-800">This is a premium glass panel with backdrop blur effects and shimmer animations.</p>
+                            </div>
+                            <div class="glass-panel p-6 mb-4">
+                                <p class="text-gray-800">Hover over me to see the mouse tracking effect!</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-lg font-semibold mb-4">Premium Buttons</h4>
+                            <button class="premium-button mb-4">
+                                <i class="fas fa-rocket mr-2"></i> Launch Rocket
+                            </button>
+                            <button class="premium-button mb-4">
+                                <i class="fas fa-star mr-2"></i> Premium Feature
+                            </button>
+                            <button class="premium-button mb-4">
+                                <i class="fas fa-crown mr-2"></i> Luxury Mode
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-6">Experience Premium Features</h2>
+            <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+                Transform your SaaS platform with enterprise-grade UI components and stunning animations
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-primary px-8 py-4 rounded-xl font-semibold hover:bg-gray-50 transition transform hover:scale-105">
+                    <i class="fas fa-rocket mr-3"></i> Start Free Trial
+                </button>
+                <button class="glass-panel text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:bg-opacity-20 transition">
+                    <i class="fas fa-gem mr-3"></i> Upgrade to Premium
+                </button>
+                <button class="bg-white text-gray-700 px-8 py-4 rounded-xl font-semibold border border-gray-300 hover:bg-gray-50 transition">
+                    <i class="fas fa-book mr-3"></i> View Documentation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Premium Features</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Motion Components</a></li>
+                        <li><a href="#" class="hover:text-white transition">Glass Morphism</a></li>
+                        <li><a href="#" class="hover:text-white transition">Neon Effects</a></li>
+                        <li><a href="#" class="hover:text-white transition">Premium Buttons</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Components</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Motion Cards</a></li>
+                        <li><a href="#" class="hover:text-white transition">Animated Backgrounds</a></li>
+                        <li><a href="#" class="hover:text-white transition">Glass Panels</a></li>
+                        <li><a href="#" class="hover:text-white transition">Premium Buttons</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Component Docs</a></li>
+                        <li><a href="#" class="hover:text-white transition">API Reference</a></li>
+                        <li><a href="#" class="hover:text-white transition">Design System</a></li>
+                        <li><a href="#" class="hover:text-white transition">Best Practices</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">About Premium</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; 2024 Multi-Tenant SaaS Platform - Premium Edition
+                </p>
+                <p class="text-sm text-gray-500 mt-2">
+                    Built with ❤️ using premium UI components and advanced animations
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced animations and interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add parallax effect to floating shapes
+            const shapes = document.querySelectorAll('.floating-shapes');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                shapes.forEach((shape, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    shape.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Add hover effects to cards
+            document.querySelectorAll('.premium-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) rotateX(2deg) rotateY(2deg)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+                });
+            });
+
+            // Add interactive effects to buttons
+            document.querySelectorAll('.premium-button').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.className = 'absolute bg-white/30 rounded-full animate-ping';
+                    ripple.style.width = '20px';
+                    ripple.style.height = '20px';
+                    ripple.style.left = e.offsetX + 'px';
+                    ripple.style.top = e.offsetY + 'px';
+                    ripple.style.transform = 'translate(-50%, -50%)';
+                    ripple.style.pointerEvents = 'none';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
